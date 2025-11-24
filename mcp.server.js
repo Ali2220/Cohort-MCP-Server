@@ -8,7 +8,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import express from "express";
-import * as z from "zod/v4";
+import { z } from "zod";
 
 // Create an MCP server
 // Server ka name aur version define kiya
@@ -27,12 +27,11 @@ server.registerTool(
   {
     title: "Add two numbers",
     description: "Add two numbers together",
-    inputSchema: z.object({
+    inputSchema: {
       a: z.number().describe("The first Number"),
       b: z.number().describe("The second Number"),
-    }),
+    },
   },
-
   async ({ a, b }) => {
     return {
       content: [{ type: "text", text: String(a + b) }],
@@ -40,7 +39,7 @@ server.registerTool(
   }
 );
 
-// Start receiving messages on stdin and sending messages on stdout
+
 // Ye stdin/stdout ke through AI aur MCP server ka connection banata hai
 // AI jo bhi request bheje → server read karega
 // Server ka response → AI ko STDOUT se send hoga
