@@ -55,7 +55,7 @@ client.listTools().then(async (response) => {
     },
   });
 
-  console.log("Ai response:", aiResponse.functionCalls);
+  console.log("***Ai response:", aiResponse.functionCalls);
 
   aiResponse.functionCalls.forEach(async (call) => {
     const toolResponse = await client.callTool({
@@ -63,6 +63,6 @@ client.listTools().then(async (response) => {
       arguments: call.args,
     });
 
-    console.log("Tool Respone:", toolResponse);
+    console.log("...Tool Respone:", toolResponse);
   });
 });
